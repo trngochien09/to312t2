@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TỔ 3 – LỚP 12T2</title>
+<style>
+  /* Màu sắc: sửa ở đây để đổi tông cả website */
+  :root { --xanh:#bcd8f7; --xanh-dam:#5b8fd1; --tim:#d9c8f5; --tim-dam:#7a5fb8; --nen:#f6f9ff; --chu:#333a4d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif; background:var(--nen); color:var(--chu); line-height:1.6; }
+  section { max-width:1000px; margin:0 auto; padding:60px 20px 20px; scroll-margin-top:50px; }
+  h2 { text-align:center; color:var(--xanh-dam); font-size:1.8rem; margin-bottom:20px; }
+  h3 { color:var(--xanh-dam); }
+
+  /* Menu */
+  .menu { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; background:#fff; padding:10px; box-shadow:0 2px 8px rgba(91,143,209,.2); }
+  .menu a { text-decoration:none; color:var(--tim-dam); padding:6px 14px; border-radius:20px; font-weight:600; }
+  .menu a:hover { background:var(--tim); }
+
+  /* Trang chủ + footer dùng chung nền gradient */
+  .bia, footer { text-align:center; padding:50px 20px; background:linear-gradient(135deg,var(--xanh),var(--tim)); }
+  .bia h1 { font-size:2.8rem; color:#fff; text-shadow:0 2px 6px rgba(91,95,184,.4); }
+  .slogan { color:var(--tim-dam); font-style:italic; margin:10px 0 25px; }
+  .bia img { width:100%; max-width:620px; border-radius:20px; border:6px solid #fff; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+  footer { margin-top:60px; padding:30px 20px; }
+  footer h3 { color:var(--tim-dam); }
+
+  /* Giới thiệu */
+  .khung { background:#fff; padding:25px; border-radius:16px; border-left:6px solid var(--tim); box-shadow:0 3px 10px rgba(0,0,0,.08); }
+  .khung p + p { margin-top:12px; }
+
+  /* Thành viên (counter tự đánh số 01, 02, ...) */
+  .chuthich { text-align:center; margin-bottom:20px; color:#777; }
+  .luoi { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; counter-reset:tv; }
+  .the { counter-increment:tv; text-align:center; background:#fff; padding:15px; border-radius:18px; box-shadow:0 3px 10px rgba(0,0,0,.1); transition:box-shadow .2s; }
+  .the:hover { box-shadow:0 8px 18px rgba(0,0,0,.2); }
+  .the > a { display:block; text-decoration:none; color:inherit; }
+  .the > a img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; margin-bottom:10px; }
+  .stt { display:inline-block; background:var(--tim); color:var(--tim-dam); font-size:.8rem; padding:2px 12px; border-radius:12px; }
+  .stt::before { content:"Thành viên số " counter(tv, decimal-leading-zero); }
+
+  /* Hộp chi tiết: nằm trong mỗi thẻ, ẩn mặc định, hiện khi thẻ được bấm tới (:target) */
+  .hop { display:none; position:fixed; inset:0; z-index:20; align-items:center; justify-content:center; padding:15px; }
+  .the:target .hop { display:flex; }
+  .nen { position:absolute; inset:0; background:rgba(60,60,100,.55); }
+  .noidung { position:relative; background:#fff; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; padding:25px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  .noidung img { width:160px; height:160px; object-fit:cover; border-radius:50%; border:5px solid var(--tim); }
+  .noidung h3 { font-size:1.4rem; margin:10px 0; }
+  .noidung ul { list-style:none; text-align:left; }
+  .noidung li { padding:8px 0; border-bottom:1px dashed var(--xanh); }
+  .noidung li::before { font-weight:700; }
+  .noidung li:nth-child(1)::before { content:"Ngày tháng năm sinh: "; }
+  .noidung li:nth-child(2)::before { content:"Giới tính: "; }
+  .noidung li:nth-child(3)::before { content:"Tổ hợp môn dự kiến: "; }
+  .noidung li:nth-child(4)::before { content:"Ngành học dự kiến: "; }
+  .dong { display:block; text-align:right; text-decoration:none; color:var(--tim-dam); font-weight:700; margin-bottom:5px; }
+
+  /* Thư viện ảnh */
+  .anhto { text-align:center; margin-bottom:15px; }
+  .anhto img { width:100%; max-width:620px; border-radius:16px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; }
+  .gallery img, .anhto img { transition:transform .3s; }
+  .gallery img:hover, .anhto img:hover { transform:scale(1.05); }
+
+  @media (max-width:600px) { .bia h1 { font-size:2rem; } }
+</style>
+</head>
+<body>
+
+<nav class="menu">
+  <a href="#trangchu">Trang chủ</a>
+  <a href="#gioithieu">Giới thiệu</a>
+  <a href="#thanhvien">Thành viên</a>
+  <a href="#thuvien">Thư viện ảnh</a>
+</nav>
+
+<header class="bia" id="trangchu">
+  <h1>TỔ 3 – LỚP 12T2</h1>
+  <p class="slogan">"Đoàn kết – Năng động – Sáng tạo – Cùng nhau phát triển"</p>
+  <img src="images/tapthe.jpg" alt="Ảnh tập thể Tổ 3 – Lớp 12T2">
+</header>
+
+<section id="gioithieu">
+  <h2>Giới thiệu Tổ 3</h2>
+  <div class="khung">
+    <p><b>Tên tổ:</b> Tổ 3 &nbsp;|&nbsp; <b>Lớp:</b> 12T2 &nbsp;|&nbsp; <b>Số thành viên:</b> 9 người</p>
+    <p>Tổ 3 là một tập thể gồm 9 bạn học sinh lớp 12T2. Chúng mình luôn đoàn kết, giúp đỡ nhau trong học tập,
+       cùng nhau cố gắng mỗi ngày để hoàn thành tốt chặng đường cuối cấp.</p>
+  </div>
+</section>
+
+<!-- Mỗi thành viên = 1 khối .the: phần ngoài là thẻ, phần .hop là hộp chi tiết.
+     4 dòng <li> theo thứ tự: Ngày sinh, Giới tính, Tổ hợp môn, Ngành học (nhãn do CSS tự thêm) -->
+<section id="thanhvien">
+  <h2>Thành viên Tổ 3</h2>
+  <p class="chuthich">Bấm vào thẻ để xem thông tin chi tiết</p>
+  <div class="luoi">
+
+    <div class="the" id="tv01">
+      <a href="#tv01"><img src="images/thanhvien01.jpg" alt="Phan Nhật Anh"><span class="stt"></span><h3>Phan Nhật Anh</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien01.jpg" alt=""><h3>Phan Nhật Anh</h3>
+        <ul><li>21/11/2009</li><li>Nam</li><li>X01, C01, X05</li><li>Tâm lí giáo dục</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv02">
+      <a href="#tv02"><img src="images/thanhvien02.jpg" alt="Luyện Văn Vũ Duy"><span class="stt"></span><h3>Luyện Văn Vũ Duy</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien02.jpg" alt=""><h3>Luyện Văn Vũ Duy</h3>
+        <ul><li>08/01/2009</li><li>Nam</li><li>T01</li><li>Giáo dục thể chất</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv03">
+      <a href="#tv03"><img src="images/thanhvien03.jpg" alt="Trần Ngọc Hiền"><span class="stt"></span><h3>Trần Ngọc Hiền</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien03.jpg" alt=""><h3>Trần Ngọc Hiền</h3>
+        <ul><li>01/08/2009</li><li>Nữ</li><li>X70</li><li>Giáo dục chính trị</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv04">
+      <a href="#tv04"><img src="images/thanhvien04.jpg" alt="Nguyễn Hoài Linh"><span class="stt"></span><h3>Nguyễn Hoài Linh</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien04.jpg" alt=""><h3>Nguyễn Hoài Linh</h3>
+        <ul><li>29/05/2009</li><li>Nam</li><li>X06</li><li>Công nghệ thông tin</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv05">
+      <a href="#tv05"><img src="images/thanhvien05.jpg" alt="Võ Thị Thảo Nguyên"><span class="stt"></span><h3>Võ Thị Thảo Nguyên</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien05.jpg" alt=""><h3>Võ Thị Thảo Nguyên</h3>
+        <ul><li>05/10/2009</li><li>Nữ</li><li>B08</li><li>Kỹ thuật phục hồi chức năng</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv06">
+      <a href="#tv06"><img src="images/thanhvien06.jpg" alt="Trương Huy Nguyên"><span class="stt"></span><h3>Trương Huy Nguyên</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien06.jpg" alt=""><h3>Trương Huy Nguyên</h3>
+        <ul><li>01/05/2009</li><li>Nam</li><li>A01</li><li>Kỹ thuật điện</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv07">
+      <a href="#tv07"><img src="images/thanhvien07.jpg" alt="Nguyễn Trần Nhật Tân"><span class="stt"></span><h3>Nguyễn Trần Nhật Tân</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien07.jpg" alt=""><h3>Nguyễn Trần Nhật Tân</h3>
+        <ul><li>13/12/2009</li><li>Nam</li><li>B08</li><li>Kỹ thuật xét nghiệm y học</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv08">
+      <a href="#tv08"><img src="images/thanhvien08.jpg" alt="Võ Nhật Tân"><span class="stt"></span><h3>Võ Nhật Tân</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien08.jpg" alt=""><h3>Võ Nhật Tân</h3>
+        <ul><li>26/12/2009</li><li>Nam</li><li>T01</li><li>Giáo dục thể chất</li></ul>
+      </div></div>
+    </div>
+
+    <div class="the" id="tv09">
+      <a href="#tv09"><img src="images/thanhvien09.jpg" alt="Lương Triệu Thiên"><span class="stt"></span><h3>Lương Triệu Thiên</h3></a>
+      <div class="hop"><a class="nen" href="#thanhvien"></a><div class="noidung"><a class="dong" href="#thanhvien">✕ Đóng</a>
+        <img src="images/thanhvien09.jpg" alt=""><h3>Lương Triệu Thiên</h3>
+        <ul><li>26/06/2009</li><li>Nam</li><li>X06</li><li>Kỹ thuật phần mềm</li></ul>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="thuvien">
+  <h2>Thư viện ảnh</h2>
+  <div class="anhto"><img src="images/tapthe.jpg" alt="Ảnh tập thể Tổ 3"></div>
+  <div class="gallery">
+    <img src="images/thanhvien01.jpg" alt="Phan Nhật Anh">
+    <img src="images/thanhvien02.jpg" alt="Luyện Văn Vũ Duy">
+    <img src="images/thanhvien03.jpg" alt="Trần Ngọc Hiền">
+    <img src="images/thanhvien04.jpg" alt="Nguyễn Hoài Linh">
+    <img src="images/thanhvien05.jpg" alt="Võ Thị Thảo Nguyên">
+    <img src="images/thanhvien06.jpg" alt="Trương Huy Nguyên">
+    <img src="images/thanhvien07.jpg" alt="Nguyễn Trần Nhật Tân">
+    <img src="images/thanhvien08.jpg" alt="Võ Nhật Tân">
+    <img src="images/thanhvien09.jpg" alt="Lương Triệu Thiên">
+  </div>
+</section>
+
+<footer>
+  <h3>TỔ 3 – LỚP 12T2</h3>
+  <p>"Thanh xuân có nhau – Kỷ niệm có Tổ 3"</p>
+  <p>Cảm ơn bạn đã ghé thăm website của chúng mình!</p>
+</footer>
+
+</body>
+</html>
